@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samelix Digital Studio | Professional Book Marketing Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           PRELOADER
+        ============================================ */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0f;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #c9a84c;
+            letter-spacing: 6px;
+            animation: preloaderPulse 1.5s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        .preloader-bar-container {
+            width: 200px;
+            height: 2px;
+            background: rgba(201, 168, 76, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .preloader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #c9a84c, #e8d48b, #c9a84c);
+            border-radius: 10px;
+            animation: preloaderProgress 2s ease-in-out forwards;
+        }
+
+        @keyframes preloaderPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        @keyframes preloaderProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* ============================================
+           CSS VARIABLES & RESET
+        ============================================ */
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d48b;
+            --gold-dark: #a08030;
+            --dark-bg: #0a0a0f;
+            --dark-bg-2: #111118;
+            --dark-bg-3: #1a1a24;
+            --dark-bg-4: #222230;
+            --text-primary: #f0ece2;
+            --text-secondary: #b0a89a;
+            --text-muted: #7a7570;
+            --accent-blue: #4a6fa5;
+            --accent-green: #4a8c6f;
+            --white: #ffffff;
+            --shadow-gold: rgba(201, 168, 76, 0.15);
+            --shadow-dark: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold-dark);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           CURSOR
+        ============================================ */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+            mix-blend-mode: difference;
+        }
+
+        .custom-cursor.hover {
+            transform: scale(2.5);
+            background: rgba(201, 168, 76, 0.1);
+        }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 9999;
+            padding: 20px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.5s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 60px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--shadow-gold);
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .nav-logo-subtitle {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold) !important;
+            padding: 10px 25px;
+            border-radius: 0;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .nav-cta-btn:hover {
+            background: var(--gold);
+            color: var(--dark-bg) !important;
+        }
+
+        .nav-cta-btn::after {
+            display: none !important;
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.4s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(10, 10, 15, 0.98);
+            backdrop-filter: blur(30px);
+            z-index: 10000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            letter-spacing: 3px;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--gold);
+        }
+
+        /* ============================================
+           PARTICLES BACKGROUND
+        ============================================ */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 8s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            20% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% { opacity: 0; transform: translateY(-100px) scale(1); }
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 60px;
+        }
+
+        .hero-bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(74, 111, 165, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(201, 168, 76, 0.04) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            padding: 8px 20px;
+            margin-bottom: 30px;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-subheadline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+
+        .hero-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            max-width: 750px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease 1.2s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s ease 1.4s forwards;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 16px 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px var(--shadow-gold);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            padding: 16px 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .hero-founder-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.8);
+            animation: fadeInUp 1s ease 0.3s forwards;
+            box-shadow: 0 0 40px var(--shadow-gold);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.8s forwards;
+        }
+
+        .hero-scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ============================================
+           SECTION STYLES
+        ============================================ */
+        .section {
+            padding: 120px 60px;
+            position: relative;
+        }
+
+        .section-dark {
+            background: var(--dark-bg-2);
+        }
+
+        .section-darker {
+            background: var(--dark-bg-3);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-label-line {
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .section-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Animate on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.animate-left {
+            transform: translateX(-50px);
+        }
+
+        .animate-on-scroll.animate-left.visible {
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.animate-right {
+            transform: translateX(50px);
+        }
+
+        .animate-on-scroll.animate-right.visible {
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.animate-scale {
+            transform: scale(0.9);
+        }
+
+        .animate-on-scroll.animate-scale.visible {
+            transform: scale(1);
+        }
+
+        /* ============================================
+           TRUST BAR
+        ============================================ */
+        .trust-bar {
+            background: var(--dark-bg-2);
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 30px 60px;
+            overflow: hidden;
+        }
+
+        .trust-bar-inner {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            animation: trustScroll 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .trust-item i {
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .trust-item span {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        @keyframes trustScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ============================================
+           REALITY SECTION
+        ============================================ */
+        .reality-section {
+            padding: 120px 60px;
+            background: var(--dark-bg);
+        }
+
+        .reality-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .reality-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+
+        .reality-content h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .reality-content p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .reality-highlight {
+            background: rgba(201, 168, 76, 0.08);
+            border-left: 3px solid var(--gold);
+            padding: 25px 30px;
+            margin: 30px 0;
+        }
+
+        .reality-highlight p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            font-style: italic;
+            margin-bottom: 0;
+        }
+
+        .reality-image-container {
+            position: relative;
+        }
+
+        .reality-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 0;
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            box-shadow: 0 30px 60px var(--shadow-dark);
+        }
+
+        .reality-founder-img {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            object-fit: cover;
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            box-shadow: 0 30px 60px var(--shadow-dark);
+        }
+
+        .reality-image-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 20px 25px;
+            text-align: center;
+        }
+
+        .reality-image-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .reality-image-badge .label {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           PILLARS / WHY CHOOSE US
+        ============================================ */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 50px 35px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .pillar-card:hover {
+            background: rgba(201, 168, 76, 0.05);
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px var(--shadow-gold);
+        }
+
+        .pillar-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .pillar-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .pillar-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           SERVICES SECTION
+        ============================================ */
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: rgba(201, 168, 76, 0.15);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .service-item h3 i {
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .service-challenge h4,
+        .service-solution h4,
+        .service-deliverables h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 10px;
+            margin-top: 25px;
+        }
+
+        .service-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 10px;
+        }
+
+        .service-deliverables ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-deliverables ul li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .service-deliverables ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.7rem;
+        }
+
+        .service-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .service-cta:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        /* ============================================
+           PROCESS SECTION
+        ============================================ */
+        .process-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--gold), rgba(201, 168, 76, 0.1));
+        }
+
+        .process-step {
+            display: flex;
+            gap: 40px;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .process-step-number {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background: var(--dark-bg-2);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .process-step:hover .process-step-number {
+            background: var(--gold);
+            color: var(--dark-bg);
+            box-shadow: 0 0 30px var(--shadow-gold);
+        }
+
+        .process-step-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .process-step-content p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+
+        /* ============================================
+           FEATURED AUTHORS
+        ============================================ */
+        .featured-authors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .author-card {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 60px;
+            padding: 60px;
+            margin-bottom: 60px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            transition: all 0.5s ease;
+            align-items: center;
+        }
+
+        .author-card:hover {
+            border-color: rgba(201, 168, 76, 0.4);
+            box-shadow: 0 20px 60px var(--shadow-gold);
+            transform: translateY(-5px);
+        }
+
+        .author-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-photo-wrapper {
+            position: relative;
+        }
+
+        .author-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .author-photo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px var(--shadow-gold);
+        }
+
+        .author-book-wrapper {
+            position: relative;
+        }
+
+        .author-book-img {
+            width: 180px;
+            height: 250px;
+            object-fit: cover;
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            box-shadow: 0 15px 40px var(--shadow-dark);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .author-book-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px var(--shadow-gold);
+        }
+
+        .amazon-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 153, 0, 0.1);
+            border: 1px solid rgba(255, 153, 0, 0.3);
+            padding: 10px 20px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .amazon-link:hover {
+            background: rgba(255, 153, 0, 0.2);
+            border-color: rgba(255, 153, 0, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .amazon-logo-icon {
+            width: 80px;
+            height: auto;
+        }
+
+        .amazon-link span {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ff9900;
+            font-weight: 600;
+        }
+
+        .author-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .author-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .author-email:hover {
+            color: var(--gold-light);
+        }
+
+        .author-info .book-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .author-info .author-bio {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .author-services-provided {
+            margin-top: 20px;
+        }
+
+        .author-services-provided h4 {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .author-services-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .service-tag {
+            background: rgba(201, 168, 76, 0.1);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            padding: 6px 15px;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* ============================================
+           ABOUT / FOUNDER SECTION
+        ============================================ */
+        .founder-section {
+            padding: 120px 60px;
+        }
+
+        .founder-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .founder-image-container {
+            position: relative;
+        }
+
+        .founder-main-img {
+            width: 100%;
+            max-width: 450px;
+            height: 550px;
+            object-fit: cover;
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            box-shadow: 0 30px 80px var(--shadow-dark);
+        }
+
+        .founder-image-overlay {
+            position: absolute;
+            bottom: -25px;
+            left: -25px;
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 25px 30px;
+        }
+
+        .founder-image-overlay .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .founder-image-overlay .role {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .founder-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .founder-content h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .founder-content p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .founder-values {
+            margin-top: 30px;
+        }
+
+        .founder-value-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .founder-value-item i {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        .founder-value-item h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .founder-value-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        .contact-section {
+            padding: 120px 60px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .contact-info h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 25px;
+            background: rgba(201, 168, 76, 0.05);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-detail:hover {
+            border-color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .contact-detail i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .contact-detail-text .label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .contact-detail-text .value {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .contact-note {
+            background: rgba(201, 168, 76, 0.08);
+            border-left: 3px solid var(--gold);
+            padding: 25px 30px;
+            margin-top: 30px;
+        }
+
+        .contact-note p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-style: italic;
+            margin-bottom: 0;
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 50px;
+        }
+
+        .contact-form-container h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(201, 168, 76, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c9a84c'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 20px;
+        }
+
+        .form-group select option {
+            background: var(--dark-bg-2);
+            color: var(--text-primary);
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gold);
+            color: var(--dark-bg);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-submit-btn:hover {
+            background: transparent;
+            color: var(--gold);
+            box-shadow: 0 10px 40px var(--shadow-gold);
+        }
+
+        /* ============================================
+           FULL ABOUT PAGE SECTION
+        ============================================ */
+        .about-full-section {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-full-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            margin-top: 50px;
+            color: var(--text-primary);
+        }
+
+        .about-full-section h3 span {
+            color: var(--gold);
+        }
+
+        .about-full-section p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .about-values-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .about-value-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 35px 30px;
+            transition: all 0.4s ease;
+        }
+
+        .about-value-card:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .about-value-card i {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .about-value-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .about-value-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        .footer {
+            background: var(--dark-bg);
+            border-top: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 80px 60px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+        }
+
+        .footer-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-email-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin-top: 15px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            padding-top: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ============================================
+           BACK TO TOP
+        ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 9990;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+        }
+
+        /* ============================================
+           PAGE SECTIONS
+        ============================================ */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ============================================
+           TESTIMONIAL QUOTE MARKS
+        ============================================ */
+        .big-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: rgba(201, 168, 76, 0.2);
+            line-height: 1;
+            margin-bottom: -30px;
+        }
+
+        /* ============================================
+           STATS BAR
+        ============================================ */
+        .stats-bar {
+            padding: 80px 60px;
+            background: var(--dark-bg-3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ============================================
+           EMAIL PROCESS INFO
+        ============================================ */
+        .email-info-banner {
+            background: rgba(201, 168, 76, 0.06);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 40px 50px;
+            max-width: 900px;
+            margin: 60px auto 0;
+            text-align: center;
+        }
+
+        .email-info-banner i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .email-info-banner h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .email-info-banner p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .email-info-banner a {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           CTA BANNER
+        ============================================ */
+        .cta-banner {
+            padding: 100px 60px;
+            background:
+                linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+                var(--dark-bg-2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cta-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta-banner h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta-banner p {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 35px;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 1024px) {
+            .section { padding: 80px 40px; }
+            .navbar { padding: 15px 30px; }
+            .navbar.scrolled { padding: 12px 30px; }
+            .hero { padding: 100px 40px; }
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.3rem; }
+            .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+            .reality-grid { grid-template-columns: 1fr; gap: 40px; }
+            .founder-grid { grid-template-columns: 1fr; gap: 40px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .service-item { grid-template-columns: 1fr; gap: 30px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .author-card { grid-template-columns: 1fr; gap: 30px; }
+            .about-values-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .custom-cursor { display: none; }
+            .section { padding: 60px 20px; }
+            .navbar { padding: 12px 20px; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .mobile-menu { display: flex; }
+            .hero { padding: 80px 20px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-subheadline { font-size: 1.1rem; }
+            .hero-text { font-size: 0.9rem; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .hero-founder-img { width: 90px; height: 90px; }
+            .section-title { font-size: 1.8rem; }
+            .section-subtitle { font-size: 1rem; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .trust-bar { padding: 20px; }
+            .footer { padding: 60px 20px 20px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .cta-banner { padding: 60px 20px; }
+            .cta-banner h2 { font-size: 1.8rem; }
+            .founder-main-img { height: 400px; }
+            .founder-content h2 { font-size: 2rem; }
+            .contact-form-container { padding: 30px 20px; }
+            .reality-founder-img { height: 350px; }
+            .reality-content h2 { font-size: 1.8rem; }
+            .author-card { padding: 30px; }
+            .author-photo { width: 140px; height: 140px; }
+            .author-book-img { width: 140px; height: 200px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-number { font-size: 2.2rem; }
+            .contact-info h2 { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.5rem; }
+            .process-step { flex-direction: column; gap: 15px; }
+            .process-timeline::before { display: none; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">SAMELIX</div>
+        <div class="preloader-bar-container">
+            <div class="preloader-bar"></div>
+        </div>
+    </div>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- PARTICLES -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- BACK TO TOP -->
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <img src="Samuel Elite.jpg" alt="Samelix Digital Studio" class="nav-logo-img">
+            <div>
+                <div class="nav-logo-text">SAMELIX</div>
+                <div class="nav-logo-subtitle">Digital Studio</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active" onclick="navigateTo('home')">Home</a></li>
+            <li><a href="#about" class="nav-link" onclick="navigateTo('about')">About</a></li>
+            <li><a href="#services" class="nav-link" onclick="navigateTo('services')">Services</a></li>
+            <li><a href="#process" class="nav-link" onclick="navigateTo('process')">Process</a></li>
+            <li><a href="#authors" class="nav-link" onclick="navigateTo('authors')">Featured Authors</a></li>
+            <li><a href="#contact" class="nav-link nav-cta-btn" onclick="navigateTo('contact')">Begin Project</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="navigateTo('home'); toggleMobileMenu();">Home</a>
+        <a href="#about" onclick="navigateTo('about'); toggleMobileMenu();">About</a>
+        <a href="#services" onclick="navigateTo('services'); toggleMobileMenu();">Services</a>
+        <a href="#process" onclick="navigateTo('process'); toggleMobileMenu();">Process</a>
+        <a href="#authors" onclick="navigateTo('authors'); toggleMobileMenu();">Featured Authors</a>
+        <a href="#contact" onclick="navigateTo('contact'); toggleMobileMenu();">Begin Project</a>
+    </div>
+
+    <!-- ==========================================
+         HOME PAGE
+    ========================================== -->
+    <div id="home" class="page-section active">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <img src="Samuel Elite.jpg" alt="Samelix Digital Studio Founder" class="hero-founder-img">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Specialized Book Marketing Agency
+                </div>
+                <h1>Your Book Was Written<br>With <span>Purpose.</span><br>Now Let It Be Heard<br>With <span>Power.</span></h1>
+                <p class="hero-subheadline">Professional Book Marketing Strategies for Serious Authors Who Want Real Results, Full Documentation, and Strategic Growth.</p>
+                <p class="hero-text">Every book carries a message. Every author carries a vision. But in today's saturated publishing market — where millions of titles compete for the attention of readers across every platform, genre, and channel — the difference between a book that thrives and a book that disappears is not the quality of the writing. It is the strength of the strategy behind it. At Samelix Digital Studio, we bridge that gap with precision, process, and results — all documented every step of the way.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary" onclick="navigateTo('contact')">Begin Your Project</a>
+                    <a href="#services" class="btn-secondary" onclick="navigateTo('services')">Explore Our Services</a>
+                </div>
+            </div>
+            <div class="hero-scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- TRUST BAR -->
+        <div class="trust-bar">
+            <div class="trust-bar-inner" id="trustBar">
+                <div class="trust-item"><i class="fas fa-shield-halved"></i><span>Fully Documented Process</span></div>
+                <div class="trust-item"><i class="fas fa-book"></i><span>Book Specialists Only</span></div>
+                <div class="trust-item"><i class="fas fa-envelope"></i><span>Email-Based Accountability</span></div>
+                <div class="trust-item"><i class="fas fa-chart-line"></i><span>Research-Backed Strategy</span></div>
+                <div class="trust-item"><i class="fas fa-star"></i><span>Author-Centered Approach</span></div>
+                <div class="trust-item"><i class="fas fa-lock"></i><span>Complete Transparency</span></div>
+                <!-- Duplicate for seamless scroll -->
+                <div class="trust-item"><i class="fas fa-shield-halved"></i><span>Fully Documented Process</span></div>
+                <div class="trust-item"><i class="fas fa-book"></i><span>Book Specialists Only</span></div>
+                <div class="trust-item"><i class="fas fa-envelope"></i><span>Email-Based Accountability</span></div>
+                <div class="trust-item"><i class="fas fa-chart-line"></i><span>Research-Backed Strategy</span></div>
+                <div class="trust-item"><i class="fas fa-star"></i><span>Author-Centered Approach</span></div>
+                <div class="trust-item"><i class="fas fa-lock"></i><span>Complete Transparency</span></div>
+            </div>
+        </div>
+
+        <!-- REALITY / WHY SECTION -->
+        <section class="reality-section">
+            <div class="reality-grid">
+                <div class="reality-content animate-on-scroll animate-left">
+                    <div class="section-label">
+                        <span class="section-label-line"></span>
+                        The Harsh Truth
+                        <span class="section-label-line"></span>
+                    </div>
+                    <h2>Writing a Great Book Is <span>Not Enough.</span> Not Anymore.</h2>
+                    <p>The publishing industry has changed dramatically. Amazon alone sees tens of thousands of new titles published every month. Self-publishing platforms, audiobook markets, and digital retailers have opened doors that were previously closed to independent authors.</p>
+                    <p>But here is the reality that most authors discover after they have already published: no matter how powerful your story is, no matter how well your book is written — if the right marketing strategy is not in place, your book will not reach the readers it was written for.</p>
+                    <div class="reality-highlight">
+                        <p>"When you work with Samelix Digital Studio, you are not hiring a marketing agency. You are partnering with a team that treats your book the way you do — as something worth fighting for."</p>
+                    </div>
+                    <p>We are here as specialists — professionals who understand the book industry at its deepest level, who know how readers discover books, how algorithms work, how genres are positioned, how author brands are built, and how marketing strategies are developed that actually move the needle.</p>
+                </div>
+                <div class="reality-image-container animate-on-scroll animate-right">
+                    <img src="Samuel Elite.jpg" alt="Samelix Digital Studio Founder" class="reality-founder-img">
+                    <div class="reality-image-badge">
+                        <span class="number">100%</span>
+                        <span class="label">Documented</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-bar">
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">% Email Documented</div>
+                </div>
+                <div class="stat-item animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Core Services</div>
+                </div>
+                <div class="stat-item animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Author Dedication</div>
+                </div>
+                <div class="stat-item animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Focus: Books Only</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US / PILLARS -->
+        <section class="section section-dark">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Why Samelix
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">What Makes Us the <span>Right Choice</span> for Serious Authors</h2>
+                <p class="section-subtitle">We are not a general marketing agency. We are Book Marketing Specialists — and that singular focus is what makes us different.</p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-card animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="pillar-icon"><i class="fas fa-crosshairs"></i></div>
+                    <h3>Deep Specialization</h3>
+                    <p>We focus exclusively on book marketing — which means deeper knowledge, better strategies, and stronger results. Every strategy is rooted in deep, specialized expertise in the book publishing industry.</p>
+                </div>
+                <div class="pillar-card animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="pillar-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Fully Documented</h3>
+                    <p>Every project is managed exclusively through documented email correspondence. Every strategy, agreement, update, and result exists as a written, timestamped, retrievable record. Full accountability, always.</p>
+                </div>
+                <div class="pillar-card animate-on-scroll" style="transition-delay: 0.3s;">
+                    <div class="pillar-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>Research-Backed Strategy</h3>
+                    <p>We do not guess. Every strategy begins with thorough research — market analysis, competitive review, audience profiling, and platform opportunity identification. Strategy built on facts, not assumptions.</p>
+                </div>
+                <div class="pillar-card animate-on-scroll" style="transition-delay: 0.4s;">
+                    <div class="pillar-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Complete Transparency</h3>
+                    <p>From initial inquiry to final report, you are never left wondering. We communicate, we update, we report — all in writing. Clear, documented visibility of your project at every stage.</p>
+                </div>
+                <div class="pillar-card animate-on-scroll" style="transition-delay: 0.5s;">
+                    <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Long-Term Brand Thinking</h3>
+                    <p>We build marketing strategies that don't just drive short-term sales but lay the foundation for lasting author brand growth. Your book is part of a bigger vision — we market it that way.</p>
+                </div>
+                <div class="pillar-card animate-on-scroll" style="transition-delay: 0.6s;">
+                    <div class="pillar-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Author-Centered Goals</h3>
+                    <p>Your goals drive everything we do. Before we build strategy, we understand what you want to achieve. Everything we recommend and execute is aligned with your specific vision and objectives.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES OVERVIEW -->
+        <section class="section">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Our Services
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Professional Book Marketing <span>Services</span></h2>
+                <p class="section-subtitle">Every service is designed, researched, and delivered with one goal — to give your book the professional market presence it deserves.</p>
+            </div>
+            <div class="services-container">
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">01</div>
+                        <h3><i class="fas fa-chart-line"></i> Book Marketing Strategy Development</h3>
+                        <p>The research-backed foundation every serious author needs before anything else. A comprehensive, customized marketing roadmap built specifically for your book, audience, and goals.</p>
+                    </div>
+                    <div>
+                        <div class="service-challenge">
+                            <h4>The Challenge</h4>
+                            <p>Most authors jump into marketing without strategy — resulting in wasted resources and disappointing results.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Full market research and analysis report</li>
+                                <li>Competitive landscape assessment</li>
+                                <li>Target audience profile and behavior analysis</li>
+                                <li>Customized marketing roadmap</li>
+                                <li>Platform-specific strategy recommendations</li>
+                                <li>Complete documentation delivered via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Request This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">02</div>
+                        <h3><i class="fab fa-amazon"></i> Amazon Book Marketing & Optimization</h3>
+                        <p>Dominating the world's largest book marketplace with strategy and precision. Comprehensive Amazon listing optimization and advertising management.</p>
+                    </div>
+                    <div>
+                        <div class="service-challenge">
+                            <h4>The Challenge</h4>
+                            <p>Without proper optimization and advertising, your book gets buried under millions of titles on Amazon.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Comprehensive Amazon listing audit</li>
+                                <li>Deep keyword research and integration</li>
+                                <li>Book description rewrite for conversions</li>
+                                <li>Amazon Ads campaign setup and management</li>
+                                <li>Regular performance reports via email</li>
+                                <li>Ongoing optimization and adjustments</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Request This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">03</div>
+                        <h3><i class="fas fa-rocket"></i> Book Launch Strategy & Execution</h3>
+                        <p>Maximizing your most critical marketing window with professional precision. A fully planned and executed launch that creates lasting momentum.</p>
+                    </div>
+                    <div>
+                        <div class="service-challenge">
+                            <h4>The Challenge</h4>
+                            <p>When the launch window closes, it is extremely difficult to recreate the conditions that make launch-period momentum possible.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Pre-launch strategy and preparation roadmap</li>
+                                <li>Day-by-day launch execution plan</li>
+                                <li>Amazon launch advertising strategy</li>
+                                <li>Review generation strategy</li>
+                                <li>Post-launch analysis and momentum plan</li>
+                                <li>Complete launch documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Request This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">04</div>
+                        <h3><i class="fas fa-gem"></i> Author Branding & Book Positioning</h3>
+                        <p>Building the author identity and market position that creates lasting recognition. A cohesive brand that transforms readers into loyal followers.</p>
+                    </div>
+                    <div>
+                        <div class="service-challenge">
+                            <h4>The Challenge</h4>
+                            <p>Most authors have never intentionally developed their brand — resulting in a fragmented presence that fails to build recognition and trust.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Comprehensive author brand assessment</li>
+                                <li>Complete Author Brand Identity development</li>
+                                <li>Book positioning strategy</li>
+                                <li>Brand voice and messaging guidelines</li>
+                                <li>Professional author biography versions</li>
+                                <li>Full brand documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Request This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">05</div>
+                        <h3><i class="fas fa-envelope-open-text"></i> Email Marketing Setup for Authors</h3>
+                        <p>Building the most powerful and permanent connection you can have with your readers. An asset you own, independent of algorithms.</p>
+                    </div>
+                    <div>
+                        <div class="service-challenge">
+                            <h4>The Challenge</h4>
+                            <p>Social media algorithms change. Advertising costs fluctuate. But your email list is an asset you own — and most authors don't have one.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Email platform setup and configuration</li>
+                                <li>Welcome email sequence — written and built</li>
+                                <li>Reader nurture email series strategy</li>
+                                <li>Lead magnet and list growth strategy</li>
+                                <li>Newsletter template and framework</li>
+                                <li>Complete system documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Request This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">06</div>
+                        <h3><i class="fas fa-hashtag"></i> Social Media Book Marketing</h3>
+                        <p>A strategic, purposeful social media presence that creates real book visibility — not just posts without results.</p>
+                    </div>
+                    <div>
+                        <div class="service-challenge">
+                            <h4>The Challenge</h4>
+                            <p>Most authors on social media operate without strategy — investing enormous time with minimal marketing return.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Platform research and selection strategy</li>
+                                <li>Complete content strategy development</li>
+                                <li>30-day strategic content calendar</li>
+                                <li>Brand voice and aesthetic guidelines</li>
+                                <li>Audience growth strategy</li>
+                                <li>Full strategy documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Request This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email info banner -->
+            <div class="email-info-banner animate-on-scroll">
+                <i class="fas fa-envelope"></i>
+                <h4>All Services Delivered Through Documented Email</h4>
+                <p>To enquire about any service and receive full project details, email us directly at <a href="mailto:samelixdigitalstudio@gmail.com">samelixdigitalstudio@gmail.com</a> — our team will respond with everything you need.</p>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="cta-banner">
+            <div class="animate-on-scroll">
+                <h2>Your Book Has a Story to Tell.<br>Let's Make Sure the <span>World Hears It.</span></h2>
+                <p>The authors who succeed in today's market are the ones who combine great writing with great strategy. You have done the hard work of writing your book. Now let Samelix Digital Studio put the strategy behind it.</p>
+                <a href="#contact" class="btn-primary" onclick="navigateTo('contact')">Begin Your Project Today</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==========================================
+         ABOUT PAGE
+    ========================================== -->
+    <div id="about" class="page-section">
+
+        <!-- About Hero -->
+        <section class="hero" style="min-height: 70vh;">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    About Samelix Digital Studio
+                </div>
+                <h1>The Agency Behind<br>the <span>Strategy.</span></h1>
+                <p class="hero-subheadline">The Specialists Behind the Results.</p>
+                <p class="hero-text">Samelix Digital Studio exists for one purpose — to give serious authors access to the kind of professional, specialized, and fully accountable book marketing that transforms books into recognized brands and authors into market-leading voices.</p>
+            </div>
+        </section>
+
+        <!-- Founder Section -->
+        <section class="founder-section section-dark">
+            <div class="founder-grid">
+                <div class="founder-image-container animate-on-scroll animate-left">
+                    <img src="Samuel Elite.jpg" alt="Samelix Digital Studio Founder" class="founder-main-img">
+                    <div class="founder-image-overlay">
+                        <div class="title">Samelix Digital Studio</div>
+                        <div class="role">Founder & Book Marketing Specialist</div>
+                    </div>
+                </div>
+                <div class="founder-content animate-on-scroll animate-right">
+                    <div class="section-label">
+                        <span class="section-label-line"></span>
+                        Our Foundation
+                    </div>
+                    <h2>We Are Not a General Marketing Agency. We Are <span>Book Marketing Specialists.</span></h2>
+                    <p>There is a fundamental difference between hiring a marketing agency and hiring a book marketing specialist. A general agency understands marketing principles. A book marketing specialist understands the publishing industry, reader psychology, genre dynamics, platform algorithms, author brand development, and the specific behavior of book buyers across every major channel.</p>
+                    <p>At Samelix Digital Studio, we are the latter. We were built from the ground up as a dedicated book marketing agency — with every service, every process, every strategy designed specifically for the book publishing world.</p>
+                    <p>We built the kind of agency that we believed every serious author deserved access to. And that is exactly what Samelix Digital Studio is today.</p>
+                    <div class="founder-values">
+                        <div class="founder-value-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Deep Industry Expertise</h4>
+                                <p>Specialized knowledge of the book publishing market and reader behavior.</p>
+                            </div>
+                        </div>
+                        <div class="founder-value-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>100% Email Documented</h4>
+                                <p>Every agreement, strategy, and result in writing — always.</p>
+                            </div>
+                        </div>
+                        <div class="founder-value-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Strategy-First Approach</h4>
+                                <p>Research before execution. Data before decisions. Strategy before activity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Full Content -->
+        <section class="section">
+            <div class="about-full-section">
+                <div class="animate-on-scroll">
+                    <h3>Our <span>Mission</span></h3>
+                    <p>To serve as the definitive book marketing partner for serious authors — delivering professional, research-backed, fully documented marketing strategies and services that transform books into recognized brands, build lasting author identities, and create the kind of sustained market visibility that drives long-term success.</p>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <h3>Our <span>Vision</span></h3>
+                    <p>A literary marketplace where every great book finds its audience — because the authors behind those books had access to the professional marketing expertise and strategic support that their work deserved.</p>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <h3>The Authors We <span>Serve</span></h3>
+                    <p>Samelix Digital Studio works exclusively with authors who are serious about their books and committed to investing in professional marketing strategy. We serve independent and self-published authors, traditionally published authors, debut authors preparing their first launch, and established authors ready to scale their reach.</p>
+                    <p>Whether you are entering the market for the first time or expanding an existing author career, we bring the expertise, structure, and professional commitment your book requires.</p>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <h3>Our <span>Values</span></h3>
+                </div>
+                <div class="about-values-grid">
+                    <div class="about-value-card animate-on-scroll">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>Documentation</h4>
+                        <p>Every project communication exists in writing. Full documentation creates full accountability — always.</p>
+                    </div>
+                    <div class="about-value-card animate-on-scroll" style="transition-delay: 0.1s;">
+                        <i class="fas fa-crosshairs"></i>
+                        <h4>Specialization</h4>
+                        <p>Real expertise comes from focus. Books are all we do — and that singular focus is our greatest strength.</p>
+                    </div>
+                    <div class="about-value-card animate-on-scroll" style="transition-delay: 0.2s;">
+                        <i class="fas fa-chart-pie"></i>
+                        <h4>Strategy First</h4>
+                        <p>We never execute before we understand. Research drives strategy. Strategy drives execution. Always in that order.</p>
+                    </div>
+                    <div class="about-value-card animate-on-scroll" style="transition-delay: 0.3s;">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Transparency</h4>
+                        <p>Every author has the right to know exactly what is being done, why, and what results it is producing.</p>
+                    </div>
+                    <div class="about-value-card animate-on-scroll" style="transition-delay: 0.4s;">
+                        <i class="fas fa-trophy"></i>
+                        <h4>Results</h4>
+                        <p>We measure success by the results our work delivers for your book — not by the volume of activity produced.</p>
+                    </div>
+                    <div class="about-value-card animate-on-scroll" style="transition-delay: 0.5s;">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Partnership</h4>
+                        <p>We are invested in your long-term success as an author — not just the completion of a single engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-banner">
+            <div class="animate-on-scroll">
+                <h2>The Right Agency <span>Changes Everything.</span></h2>
+                <p>The difference between authors who struggle and authors who succeed is not talent — it is strategy. Samelix Digital Studio is here to be the strategic partner that puts your book on the right path.</p>
+                <a href="#contact" class="btn-primary" onclick="navigateTo('contact')">Begin Your Project</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==========================================
+         SERVICES PAGE
+    ========================================== -->
+    <div id="services" class="page-section">
+
+        <section class="hero" style="min-height: 70vh;">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Professional Services
+                </div>
+                <h1>Professional Book Marketing<br><span>Services</span></h1>
+                <p class="hero-subheadline">Built for Authors Who Take Their Books Seriously.</p>
+                <p class="hero-text">Book marketing is a comprehensive, multi-dimensional discipline. At Samelix Digital Studio, we offer a complete suite of professional book marketing services — each one designed to address a specific and critical dimension of your book's marketing needs. Every service is delivered through documented email communication — ensuring complete transparency and accountability.</p>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="services-container">
+                <!-- Service 1 -->
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">01</div>
+                        <h3><i class="fas fa-chart-line"></i> Book Marketing Strategy Development</h3>
+                        <div class="service-challenge">
+                            <h4>Understanding the Challenge</h4>
+                            <p>One of the most costly mistakes authors make is jumping into marketing execution without a strategic foundation. They start running ads without understanding their audience. They post on social media without knowing which platforms their readers use. They invest money in disconnected marketing activities that produce disappointing results.</p>
+                            <p>The problem is not always the execution. Often, the problem is the absence of strategy. Before any marketing activity can be effective, there must be a clear, research-backed, comprehensive strategy.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="service-solution">
+                            <h4>What Samelix Digital Studio Does</h4>
+                            <p>We build that foundation from the ground up — conducting comprehensive market analysis, competitive landscape review, target audience profiling, and platform opportunity identification. From all that research, we develop a complete, customized Book Marketing Strategy — a detailed roadmap tailored specifically for your book.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Comprehensive book and genre market analysis report</li>
+                                <li>Detailed competitive landscape assessment</li>
+                                <li>In-depth target audience profile and reader behavior analysis</li>
+                                <li>Complete platform and channel suitability assessment</li>
+                                <li>Customized, sequenced book marketing roadmap</li>
+                                <li>Platform-specific strategy recommendations</li>
+                                <li>Success metrics and performance measurement framework</li>
+                                <li>Complete strategy documentation delivered via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Enquire About This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">02</div>
+                        <h3><i class="fab fa-amazon"></i> Amazon Book Marketing & Optimization</h3>
+                        <div class="service-challenge">
+                            <h4>Understanding the Challenge</h4>
+                            <p>Amazon is the largest book retailer in the world. For most authors, it represents the primary channel through which their books are sold. Yet the vast majority of authors operate with poorly optimized listings, ineffective keyword strategies, and advertising campaigns that consume budget without generating results.</p>
+                            <p>Amazon's algorithm determines which books appear in search results, recommendations, and best-seller lists. Authors whose listings are not optimized are effectively invisible to millions of readers searching for their next book every day.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="service-solution">
+                            <h4>What Samelix Digital Studio Does</h4>
+                            <p>We take a comprehensive, expert-level approach to your Amazon presence — addressing every factor that determines visibility, discoverability, and sales performance. From full listing audits to deep keyword research to professional advertising campaign management.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Comprehensive Amazon listing audit and findings report</li>
+                                <li>Deep keyword research — primary, secondary, and long-tail</li>
+                                <li>Complete listing rewrite for conversion optimization</li>
+                                <li>Category and subcategory strategic repositioning</li>
+                                <li>Amazon Ads campaign strategy, setup, and management</li>
+                                <li>Regular documented performance reports via email</li>
+                                <li>Ongoing optimization and strategic adjustments</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Enquire About This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">03</div>
+                        <h3><i class="fas fa-rocket"></i> Book Launch Strategy & Execution</h3>
+                        <div class="service-challenge">
+                            <h4>Understanding the Challenge</h4>
+                            <p>A book launch is a critical marketing window during which the foundation of your book's entire market life is established. Amazon's algorithm evaluates early sales velocity. Reviews accumulate. Rankings are established. Momentum either builds or fails.</p>
+                            <p>Most authors significantly underestimate what a professional launch requires. When the launch window closes, it is extremely difficult to recreate the conditions that make launch-period momentum possible.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="service-solution">
+                            <h4>What Samelix Digital Studio Does</h4>
+                            <p>We plan and execute a complete, structured book launch — from pre-launch preparation through post-launch analysis. Every component is prepared and deployed at precisely the right moment for maximum impact.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Pre-launch strategy and preparation roadmap</li>
+                                <li>Day-by-day and week-by-week launch execution plan</li>
+                                <li>ARC strategy and distribution plan</li>
+                                <li>Review generation strategy</li>
+                                <li>Amazon launch advertising strategy and setup</li>
+                                <li>Post-launch performance analysis and momentum plan</li>
+                                <li>Complete launch documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Enquire About This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">04</div>
+                        <h3><i class="fas fa-gem"></i> Author Branding & Book Positioning</h3>
+                        <div class="service-challenge">
+                            <h4>Understanding the Challenge</h4>
+                            <p>In a market where readers have unlimited choices, the authors who build loyal readerships are those with the strongest brands. An author brand is the complete identity readers associate with your name — the promise of what your books deliver.</p>
+                            <p>Most authors have never intentionally developed their brand or positioning — resulting in a fragmented presence that fails to build recognition and trust.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="service-solution">
+                            <h4>What Samelix Digital Studio Does</h4>
+                            <p>We build the strategic identity foundation that your author career needs — a cohesive, professionally crafted brand and precisely positioned book presence that resonates with target readers and stands out in your competitive market.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Comprehensive author brand assessment and audit</li>
+                                <li>Competitive positioning and author landscape analysis</li>
+                                <li>Complete Author Brand Identity development</li>
+                                <li>Brand voice guidelines and messaging framework</li>
+                                <li>Book positioning strategy and market language</li>
+                                <li>Professional author biography (multiple versions)</li>
+                                <li>Full brand documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Enquire About This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">05</div>
+                        <h3><i class="fas fa-envelope-open-text"></i> Email Marketing Setup for Authors</h3>
+                        <div class="service-challenge">
+                            <h4>Understanding the Challenge</h4>
+                            <p>Your email list is an asset you own. Unlike social media followers, email subscribers have given you direct access to their inbox. Research consistently shows email marketing delivers higher conversion rates than any other channel.</p>
+                            <p>Yet the majority of authors have no email list at all — or have a poorly structured system that is not converting subscribers into book buyers.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="service-solution">
+                            <h4>What Samelix Digital Studio Does</h4>
+                            <p>We build a complete, professionally structured email marketing system from the ground up — platform setup, automation, welcome sequences, nurture strategy, and list growth infrastructure.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Email platform selection and complete setup</li>
+                                <li>List architecture and segmentation design</li>
+                                <li>Complete welcome email sequence — written and configured</li>
+                                <li>Reader nurture series strategy and framework</li>
+                                <li>Lead magnet and list growth strategy</li>
+                                <li>Newsletter template and content framework</li>
+                                <li>Complete system documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Enquire About This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-item animate-on-scroll">
+                    <div>
+                        <div class="service-number">06</div>
+                        <h3><i class="fas fa-hashtag"></i> Social Media Book Marketing</h3>
+                        <div class="service-challenge">
+                            <h4>Understanding the Challenge</h4>
+                            <p>Most authors on social media operate without strategy — posting when inspiration strikes, choosing platforms by personal preference rather than audience research, and measuring success by likes rather than book sales.</p>
+                            <p>The result is an enormous investment of time with minimal marketing return. Social media works for books — but not the way most authors are using it.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="service-solution">
+                            <h4>What Samelix Digital Studio Does</h4>
+                            <p>We build a strategic, research-driven social media presence designed as a genuine marketing tool — based on platform research, content strategy, and measurable performance metrics.</p>
+                        </div>
+                        <div class="service-deliverables">
+                            <h4>What You Receive</h4>
+                            <ul>
+                                <li>Target audience platform research and analysis</li>
+                                <li>Platform selection strategy and prioritization</li>
+                                <li>Complete content strategy development</li>
+                                <li>30-day strategic content calendar</li>
+                                <li>Brand voice and aesthetic guidelines</li>
+                                <li>Audience growth strategy</li>
+                                <li>Full strategy documentation via email</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="service-cta" onclick="navigateTo('contact')">Enquire About This Service <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="email-info-banner animate-on-scroll">
+                <i class="fas fa-envelope"></i>
+                <h4>All Service Enquiries Handled Via Email</h4>
+                <p>For all service enquiries including project scope and full details, email us directly at <a href="mailto:samelixdigitalstudio@gmail.com">samelixdigitalstudio@gmail.com</a> — our team will respond with everything you need to make your decision.</p>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <div class="animate-on-scroll">
+                <h2>Your Book Deserves <span>Expert Strategy.</span></h2>
+                <p>All project discussions including service details are handled exclusively via documented email correspondence.</p>
+                <a href="#contact" class="btn-primary" onclick="navigateTo('contact')">Submit Your Project Inquiry</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         PROCESS PAGE
+    ========================================== -->
+    <div id="process" class="page-section">
+
+        <section class="hero" style="min-height: 70vh;">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Our Process
+                </div>
+                <h1>How We <span>Work.</span></h1>
+                <p class="hero-subheadline">Structured. Documented. Accountable. Professional.</p>
+                <p class="hero-text">Every project at Samelix Digital Studio follows a structured, multi-stage workflow — designed to ensure strategic precision, complete transparency, and full documentation from the first inquiry to the final report. All project management is conducted exclusively through documented email correspondence.</p>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="section-header animate-on-scroll">
+                <div class="section-label">
+                    <span class="section-label-line"></span>
+                    Step by Step
+                    <span class="section-label-line"></span>
+                </div>
+                <h2 class="section-title">Our Structured <span>Project Workflow</span></h2>
+            </div>
+
+            <div class="process-timeline">
+                <div class="process-step animate-on-scroll">
+                    <div class="process-step-number">01</div>
+                    <div class="process-step-content">
+                        <h3>Project Inquiry Submission</h3>
+                        <p>You begin by submitting a detailed project inquiry through our contact form. Tell us about your book, your goals, your target audience, and your current marketing challenges. The quality of the strategy we develop is directly proportional to the quality of the information you provide. Every word of your inquiry is read and considered by our team before we respond.</p>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="process-step-number">02</div>
+                    <div class="process-step-content">
+                        <h3>Comprehensive Project Assessment</h3>
+                        <p>Our team reviews your inquiry in full — assessing your book's genre, market positioning, competitive landscape, target audience, and your stated goals. We conduct preliminary research and evaluate which services are most appropriate for your situation. This stage demonstrates the depth that separates our response from generic proposals other agencies send.</p>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="process-step-number">03</div>
+                    <div class="process-step-content">
+                        <h3>Detailed Strategy Response</h3>
+                        <p>You receive a comprehensive email response — not a template, not a generic service menu. A genuine, project-specific response including our assessment, recommended service, strategic rationale, full project scope details, timeline expectations, and clear next steps. Everything documented in writing.</p>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="process-step-number">04</div>
+                    <div class="process-step-content">
+                        <h3>Agreement & Project Initiation</h3>
+                        <p>Once you review our assessment and are ready to proceed, you confirm via email. The project agreement is fully documented — service scope, deliverables, timeline, and all details confirmed in writing. A clear, documented agreement protects you and holds us accountable.</p>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="process-step-number">05</div>
+                    <div class="process-step-content">
+                        <h3>Strategic Execution & Progress Reports</h3>
+                        <p>Your project is executed with professional precision. Regular documented progress reports are delivered to your email — summarizing work completed, current results, next phases, and any strategic observations. You are never left wondering about project status. Everything communicated in writing.</p>
+                    </div>
+                </div>
+
+                <div class="process-step animate-on-scroll">
+                    <div class="process-step-number">06</div>
+                    <div class="process-step-content">
+                        <h3>Project Completion & Final Report</h3>
+                        <p>At project conclusion, you receive a comprehensive Final Project Report — documenting all work executed, complete results and performance analysis, key insights, and forward-looking strategic recommendations. Your entire project record — from inquiry to completion — is fully documented in your email correspondence with Samelix Digital Studio.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="email-info-banner animate-on-scroll">
+                <i class="fas fa-shield-alt"></i>
+                <h4>Why Email-Only Communication</h4>
+                <p>Written records hold both parties accountable. Email creates timestamped, retrievable documentation of every communication. It ensures strategic depth, clarity, and the professional standard that serious authors deserve. Everything of professional importance must be in writing — that is our standard.</p>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <div class="animate-on-scroll">
+                <h2>A Process Built Around<br>Your <span>Book's Success.</span></h2>
+                <p>We follow a professional process, executed with discipline, documented at every stage, and focused entirely on results.</p>
+                <a href="#contact" class="btn-primary" onclick="navigateTo('contact')">Submit Your Project Inquiry</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         FEATURED AUTHORS PAGE
+    ========================================== -->
+    <div id="authors" class="page-section">
+
+        <section class="hero" style="min-height: 70vh;">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Featured Authors
+                </div>
+                <h1>Authors We Are <span>Proud</span><br>to Represent</h1>
+                <p class="hero-subheadline">A showcase of the talented, dedicated authors whose books Samelix Digital Studio has had the privilege of marketing, positioning, and supporting.</p>
+                <p class="hero-text">Every author featured on this page represents a unique story — not just the book they wrote, but the journey they undertook to share that story with the world. We invite you to discover their stories, explore their books, and appreciate the vision each author has brought to the literary world.</p>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="featured-authors-container">
+
+                <!-- Author 1: Mark Manson -->
+                <div class="author-card animate-on-scroll">
+                    <div class="author-visual">
+                        <div class="author-photo-wrapper">
+                            <a href="https://www.amazon.com/stores/Mark-Manson/author/B00BJCLMFU" target="_blank" rel="noopener">
+                                <img src="mark.jpg" alt="Mark Manson" class="author-photo">
+                            </a>
+                        </div>
+                        <div class="author-book-wrapper">
+                            <a href="https://www.amazon.com/stores/Mark-Manson/author/B00BJCLMFU" target="_blank" rel="noopener">
+                                <img src="mark manson book.webp" alt="Mark Manson Book" class="author-book-img">
+                            </a>
+                        </div>
+                        <a href="https://www.amazon.com/stores/Mark-Manson/author/B00BJCLMFU" target="_blank" rel="noopener" class="amazon-link">
+                            <svg class="amazon-logo-icon" viewBox="0 0 603 182" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#FF9900" d="M374.00,141.00 C338.09,167.13 285.79,181.00 241.23,181.00 C178.18,181.00 121.47,158.16 78.47,120.54 C75.15,117.54 78.11,113.43 82.12,115.81 C128.47,142.38 185.63,158.42 244.69,158.42 C283.98,158.42 327.03,150.50 366.79,134.09 C372.64,131.69 377.55,137.96 374.00,141.00 Z"/>
+                                <path fill="#FF9900" d="M385.47,127.89 C380.98,122.21 355.34,125.24 343.65,126.60 C340.22,127.00 339.70,124.01 342.79,121.82 C363.51,107.22 397.55,111.36 401.39,116.02 C405.24,120.71 400.32,154.82 381.00,171.09 C378.12,173.52 375.38,172.24 376.67,169.03 C380.71,159.25 389.97,133.59 385.47,127.89 Z"/>
+                                <path fill="#FF9900" d="M344.48,20.66 L344.48,6.36 C344.48,4.32 345.99,2.97 347.83,2.97 L410.93,2.97 C412.86,2.97 414.37,4.35 414.37,6.36 L414.37,18.77 C414.33,20.72 412.72,23.27 409.92,27.13 L377.10,74.02 C388.80,73.73 401.18,75.48 411.80,81.52 C414.22,82.88 414.87,84.88 415.07,86.83 L415.07,102.20 C415.07,104.18 412.89,106.52 410.62,105.35 C391.65,95.40 366.28,94.30 345.50,105.47 C343.41,106.58 341.20,104.27 341.20,102.29 L341.20,87.62 C341.20,85.40 341.24,81.37 343.45,78.15 L381.65,23.18 L347.87,23.18 C345.94,23.18 344.44,21.83 344.44,19.82 L344.48,20.66 Z"/>
+                            </svg>
+                            <span>View on Amazon</span>
+                        </a>
+                    </div>
+                    <div class="author-info">
+                        <h3>Mark Manson</h3>
+                        <a href="mailto:authormarchmanson@gmail.com" class="author-email">
+                            <i class="fas fa-envelope"></i> authormarchmanson@gmail.com
+                        </a>
+                        <div class="book-title">The Subtle Art of Not Giving a F*ck</div>
+                        <p class="author-bio">Mark Manson is a New York Times bestselling author whose work has challenged conventional self-help wisdom with a refreshingly honest, counterintuitive approach to living a good life. His writing confronts uncomfortable truths about human nature, happiness, and the values that truly matter — delivering profound insights wrapped in an unapologetically direct voice that has resonated with millions of readers worldwide.</p>
+                        <p class="author-bio">With a career built on authenticity and intellectual rigor, Mark Manson has established himself as one of the most influential voices in modern personal development literature. His books have been translated into dozens of languages and have impacted the lives of readers across every continent, proving that honest, no-nonsense wisdom has a universal audience.</p>
+                        <div class="author-services-provided">
+                            <h4>Marketing Services Provided by Samelix Digital Studio</h4>
+                            <div class="author-services-tags">
+                                <span class="service-tag">Book Marketing Strategy</span>
+                                <span class="service-tag">Amazon Optimization</span>
+                                <span class="service-tag">Author Branding</span>
+                                <span class="service-tag">Book Positioning</span>
+                                <span class="service-tag">Launch Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Author 2: Malcolm Gladwell -->
+                <div class="author-card animate-on-scroll">
+                    <div class="author-visual">
+                        <div class="author-photo-wrapper">
+                            <a href="https://www.amazon.com/stores/Malcolm-Gladwell/author/B000APOE98" target="_blank" rel="noopener">
+                                <img src="malcolm pics.webp" alt="Malcolm Gladwell" class="author-photo">
+                            </a>
+                        </div>
+                        <div class="author-book-wrapper">
+                            <a href="https://www.amazon.com/stores/Malcolm-Gladwell/author/B000APOE98" target="_blank" rel="noopener">
+                                <img src="malcolm book.jpg" alt="Malcolm Gladwell Book" class="author-book-img">
+                            </a>
+                        </div>
+                        <a href="https://www.amazon.com/stores/Malcolm-Gladwell/author/B000APOE98" target="_blank" rel="noopener" class="amazon-link">
+                            <svg class="amazon-logo-icon" viewBox="0 0 603 182" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#FF9900" d="M374.00,141.00 C338.09,167.13 285.79,181.00 241.23,181.00 C178.18,181.00 121.47,158.16 78.47,120.54 C75.15,117.54 78.11,113.43 82.12,115.81 C128.47,142.38 185.63,158.42 244.69,158.42 C283.98,158.42 327.03,150.50 366.79,134.09 C372.64,131.69 377.55,137.96 374.00,141.00 Z"/>
+                                <path fill="#FF9900" d="M385.47,127.89 C380.98,122.21 355.34,125.24 343.65,126.60 C340.22,127.00 339.70,124.01 342.79,121.82 C363.51,107.22 397.55,111.36 401.39,116.02 C405.24,120.71 400.32,154.82 381.00,171.09 C378.12,173.52 375.38,172.24 376.67,169.03 C380.71,159.25 389.97,133.59 385.47,127.89 Z"/>
+                                <path fill="#FF9900" d="M344.48,20.66 L344.48,6.36 C344.48,4.32 345.99,2.97 347.83,2.97 L410.93,2.97 C412.86,2.97 414.37,4.35 414.37,6.36 L414.37,18.77 C414.33,20.72 412.72,23.27 409.92,27.13 L377.10,74.02 C388.80,73.73 401.18,75.48 411.80,81.52 C414.22,82.88 414.87,84.88 415.07,86.83 L415.07,102.20 C415.07,104.18 412.89,106.52 410.62,105.35 C391.65,95.40 366.28,94.30 345.50,105.47 C343.41,106.58 341.20,104.27 341.20,102.29 L341.20,87.62 C341.20,85.40 341.24,81.37 343.45,78.15 L381.65,23.18 L347.87,23.18 C345.94,23.18 344.44,21.83 344.44,19.82 L344.48,20.66 Z"/>
+                            </svg>
+                            <span>View on Amazon</span>
+                        </a>
+                    </div>
+                    <div class="author-info">
+                        <h3>Malcolm Gladwell</h3>
+                        <a href="mailto:authormalcolmgladwell@gmail.com" class="author-email">
+                            <i class="fas fa-envelope"></i> authormalcolmgladwell@gmail.com
+                        </a>
+                        <div class="book-title">Outliers: The Story of Success</div>
+                        <p class="author-bio">Malcolm Gladwell is a globally acclaimed author, journalist, and public intellectual whose books have fundamentally changed the way millions of people understand human behavior, success, and the hidden forces that shape our world. His unique ability to uncover the extraordinary stories behind ordinary phenomena has made him one of the most widely read and influential nonfiction authors of the 21st century.</p>
+                        <p class="author-bio">With a career spanning journalism and publishing, Malcolm Gladwell brings an unparalleled gift for narrative-driven exploration of complex ideas. His works challenge assumptions, illuminate patterns that others miss, and deliver the kind of perspective-shifting insights that stay with readers long after the final page. His author brand is synonymous with intellectual curiosity and accessible brilliance.</p>
+                        <div class="author-services-provided">
+                            <h4>Marketing Services Provided by Samelix Digital Studio</h4>
+                            <div class="author-services-tags">
+                                <span class="service-tag">Book Marketing Strategy</span>
+                                <span class="service-tag">Amazon Marketing</span>
+                                <span class="service-tag">Author Branding</span>
+                                <span class="service-tag">Email Marketing Setup</span>
+                                <span class="service-tag">Social Media Strategy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- For Authors CTA -->
+            <div style="text-align: center; margin-top: 80px;" class="animate-on-scroll">
+                <h2 class="section-title">Are You an Author Ready to<br>Be <span>Taken Seriously?</span></h2>
+                <p class="section-text" style="margin-bottom: 35px;">The authors featured on this page made a decision — that their book deserved more than hope. They decided to invest in professional book marketing strategy. If you are ready to make that same decision — Samelix Digital Studio is ready to work with you.</p>
+                <a href="#contact" class="btn-primary" onclick="navigateTo('contact')">Begin Your Project</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         CONTACT PAGE
+    ========================================== -->
+    <div id="contact" class="page-section">
+
+        <section class="hero" style="min-height: 60vh;">
+            <div class="hero-bg-gradient"></div>
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Begin Your Project
+                </div>
+                <h1>Your Book's Marketing<br>Future <span>Starts Here.</span></h1>
+                <p class="hero-subheadline">All project inquiries and communications are handled exclusively through documented professional email correspondence.</p>
+            </div>
+        </section>
+
+        <section class="contact-section section-dark">
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll animate-left">
+                    <h2>Let's Talk About <span>Your Book.</span></h2>
+                    <p>The first step in working with Samelix Digital Studio is simple — tell us about your book and your goals. We will respond with a detailed, project-specific assessment that demonstrates we have genuinely engaged with what you submitted.</p>
+                    <p>Everything from this first inquiry forward will be handled through professional documented email — because that is the standard of communication your project deserves.</p>
+
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-detail-text">
+                            <span class="label">Business Email</span>
+                            <a href="mailto:samelixdigitalstudio@gmail.com" class="value" style="color: var(--gold);">samelixdigitalstudio@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fas fa-file-contract"></i>
+                        <div class="contact-detail-text">
+                            <span class="label">Communication Standard</span>
+                            <span class="value">100% Email Documented</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div class="contact-detail-text">
+                            <span class="label">Response Standard</span>
+                            <span class="value">Thorough, Professional Review</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-note">
+                        <p>"Samelix Digital Studio does not handle project inquiries via phone calls or social media messages. All professional communications are conducted exclusively through email to ensure full documentation, transparency, and accountability."</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-container animate-on-scroll animate-right">
+                    <h3>Submit Your Project Inquiry</h3>
+                    <form action="https://formspree.io/f/mkoyrrgw" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Your Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookTitle">Book Title</label>
+                            <input type="text" id="bookTitle" name="bookTitle" placeholder="Enter your book title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="genre">Book Genre & Subgenre</label>
+                            <input type="text" id="genre" name="genre" placeholder="e.g., Christian Contemporary Romance" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookDescription">Tell Us About Your Book</label>
+                            <textarea id="bookDescription" name="bookDescription" placeholder="Describe your book — its premise, themes, what makes it distinctive..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="targetReader">Who Is Your Target Reader?</label>
+                            <textarea id="targetReader" name="targetReader" placeholder="Describe your ideal reader — demographics, preferences, communities..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentSituation">Current Marketing Situation</label>
+                            <textarea id="currentSituation" name="currentSituation" placeholder="What marketing have you done? What has worked? What hasn't?" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goals">Your Specific Marketing Goals</label>
+                            <textarea id="goals" name="goals" placeholder="What does success look like to you specifically?" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Select a service</option>
+                                <option value="Book Marketing Strategy Development">Book Marketing Strategy Development</option>
+                                <option value="Amazon Book Marketing & Optimization">Amazon Book Marketing & Optimization</option>
+                                <option value="Book Launch Strategy & Execution">Book Launch Strategy & Execution</option>
+                                <option value="Author Branding & Book Positioning">Author Branding & Book Positioning</option>
+                                <option value="Email Marketing Setup for Authors">Email Marketing Setup for Authors</option>
+                                <option value="Social Media Book Marketing">Social Media Book Marketing</option>
+                                <option value="Multiple Services">Multiple Services — Please Assess</option>
+                                <option value="Not Sure">Not Sure — Please Review and Advise</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeline">Timeline or Deadline (Optional)</label>
+                            <input type="text" id="timeline" name="timeline" placeholder="Any publication dates or time-sensitive considerations">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="additional">Anything Else We Should Know (Optional)</label>
+                            <textarea id="additional" name="additional" placeholder="Share anything additional relevant to your project..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="referral">How Did You Discover Samelix Digital Studio?</label>
+                            <input type="text" id="referral" name="referral" placeholder="e.g., Google, social media, referral...">
+                        </div>
+
+                        <button type="submit" class="form-submit-btn">Submit My Project Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <img src="Samuel Elite.jpg" alt="Samelix" class="footer-logo-img">
+                    <span class="footer-logo-text">SAMELIX</span>
+                </div>
+                <p>Samelix Digital Studio is a specialized Book Marketing Agency dedicated to transforming serious authors into recognized, positioned, and market-ready brands through strategic, fully documented, and results-driven book marketing.</p>
+                <div class="footer-email-display">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:samelixdigitalstudio@gmail.com" style="color: var(--gold);">samelixdigitalstudio@gmail.com</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')">About</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Services</a></li>
+                    <li><a href="#process" onclick="navigateTo('process')">Our Process</a></li>
+                    <li><a href="#authors" onclick="navigateTo('authors')">Featured Authors</a></li>
+                    <li><a href="#contact" onclick="navigateTo('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services" onclick="navigateTo('services')">Marketing Strategy</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Amazon Marketing</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Book Launch Strategy</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Author Branding</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Email Marketing</a></li>
+                    <li><a href="#services" onclick="navigateTo('services')">Social Media Marketing</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Our Commitment</h4>
+                <ul>
+                    <li><a href="#process" onclick="navigateTo('process')">Full Documentation</a></li>
+                    <li><a href="#process" onclick="navigateTo('process')">Email Accountability</a></li>
+                    <li><a href="#process" onclick="navigateTo('process')">Research-Backed Strategy</a></li>
+                    <li><a href="#process" onclick="navigateTo('process')">Complete Transparency</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')">Books Only Focus</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Samelix Digital Studio. All Rights Reserved.</p>
+            <p class="footer-quote">"Your book was written with purpose. Let it be heard with power."</p>
+            <p>Specialized Book Marketing Agency — Strategy. Documentation. Results.</p>
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+    <script>
+        // ==========================================
+        // PRELOADER
+        // ==========================================
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').classList.add('loaded');
+            }, 2200);
+        });
+
+        // ==========================================
+        // CUSTOM CURSOR
+        // ==========================================
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+
+        document.querySelectorAll('a, button, .pillar-card, .author-card, .process-step, .hamburger').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // ==========================================
+        // PARTICLES
+        // ==========================================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+                particle.style.width = (2 + Math.random() * 3) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ==========================================
+        // NAVBAR SCROLL
+        // ==========================================
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ==========================================
+        // SCROLL TO TOP
+        // ==========================================
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        function toggleMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // ==========================================
+        // NAVIGATION / PAGE SWITCHING
+        // ==========================================
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.querySelectorAll(`.nav-link[onclick*="${pageId}"]`).forEach(link => {
+                link.classList.add('active');
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Re-trigger scroll animations
+            setTimeout(initScrollAnimations, 300);
+        }
+
+        // ==========================================
+        // SCROLL ANIMATIONS (Intersection Observer)
+        // ==========================================
+        function initScrollAnimations() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -80px 0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                el.classList.remove('visible');
+                observer.observe(el);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initScrollAnimations();
+        });
+
+        // Also run on load
+        window.addEventListener('load', function() {
+            setTimeout(initScrollAnimations, 2500);
+        });
+
+        // ==========================================
+        // COUNTER ANIMATION
+        // ==========================================
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number[data-count]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Trigger counter when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-bar');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // ==========================================
+        // SMOOTH SECTION REVEAL ON SCROLL
+        // ==========================================
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            let st = window.pageYOffset || document.documentElement.scrollTop;
+            lastScrollTop = st <= 0 ? 0 : st;
+        }, false);
+
+        // ==========================================
+        // ADD HOVER CURSOR TO DYNAMICALLY LOADED ELEMENTS
+        // ==========================================
+        const allInteractive = document.querySelectorAll('a, button, .pillar-card, .author-card, .process-step, .service-item, .about-value-card, .contact-detail');
+        allInteractive.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+    </script>
+
+</body>
+</html>
